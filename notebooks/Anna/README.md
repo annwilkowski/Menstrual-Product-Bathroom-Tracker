@@ -130,4 +130,12 @@ I'm going for some sort of five minute cooldown timer on the esp32 that would ma
 
 This should theoretically save us a lot of battery since keeping WiFi (or Lorawan) on is apparently very draining.
 
+## skipped some documentation oops
+
+fill in later
+
+
+## 11/29/26
+
+got wifi updating backend
 

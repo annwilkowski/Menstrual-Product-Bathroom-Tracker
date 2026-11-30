@@ -52,6 +52,8 @@ python -c "from app.database import Base, engine; import app.models; Base.metada
 ### Start FastAPI
 ``` bash
 uvicorn app.main:app --reload
+OR
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 Open http://localhost:8000/docs in browser
 
@@ -79,3 +81,23 @@ psql -h localhost -U tracker -d tracker
 
 To exit run: ``` \q ```
 This disconnects your terminal from PostgreSQL, but the PostgreSQL server keeps running.
+
+
+# If running on WSL 
+
+run powershell as administrator
+
+add port forwarding: 
+``` bash
+netsh interface portproxy add v4tov4 listenaddress=172.20.10.3 listenport=8000 connectaddress=172.18.81.16 connectport=8000
+```
+
+check:
+``` bash
+netsh interface portproxy show all
+```
+
+may have to also adjust network firewall??
+```bash
+New-NetFirewallRule -DisplayName "FastAPI ESP32" -Direction Inbound -Protocol TCP -LocalPort 8000 -LocalAddress 172.20.10.3 -RemoteAddress 172.20.10.0/28 -Action Allow -Profile Public
+```
