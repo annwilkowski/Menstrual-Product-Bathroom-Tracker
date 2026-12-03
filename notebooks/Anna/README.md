@@ -139,3 +139,7 @@ fill in later
 
 got wifi updating backend
 
+## 11/30/26 
+
+adding pcb and bms housing to product box
+
