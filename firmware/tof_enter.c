@@ -20,8 +20,8 @@
 const int xshut[2] = {5, 7};
 const int tof_gpio[2] = {4, 6};
 
-const float empty_stack[2] = {313, 333};
-const float item_height[2] = {30, 15.875};
+const float empty_stack[2] = {314, 279};
+const float item_height[2] = {30.1, 18.8};
 
 VL53L0X sensor[2]; // 0 = pads, 1 = tampons
 
