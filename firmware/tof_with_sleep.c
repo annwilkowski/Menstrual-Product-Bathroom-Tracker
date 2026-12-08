@@ -167,7 +167,7 @@ void setup() {
     initSensors();
     connectWiFi();
     // Serial.println("\nPress Enter to take a measurement.");
-    esp_sleep_enable_timer_wakeup();
+    esp_sleep_enable_timer_wakeup(TIME_TO_SLEEP * uS_TO_S_FACTOR);
     Serial.println("Setup ESP32 to sleep for every " + String(TIME_TO_SLEEP) + " Seconds");
     // Wait for input from Serial Monitor
     if (Serial.available() > 0) {
