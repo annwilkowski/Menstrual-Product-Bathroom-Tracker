@@ -52,6 +52,9 @@ export default function App() {
       };
       setPosition(p); setSort('nearest'); setSelectedId(null);
       console.log('Location found:', p); // TESTING
+      console.log("Latitude:", coords.latitude);
+      console.log("Longitude:", coords.longitude);
+      console.log("Location accuracy:", coords.accuracy, "m");
     }, 
     err => {
       console.error('Geolocation error:', err.code, err.message);
@@ -65,7 +68,7 @@ export default function App() {
         setLocationError('Unknown location error.');
       }
     }, 
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
   };
 
   // Calculate distance from the user to each dispenser
